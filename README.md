@@ -1,45 +1,37 @@
-E-Store Backend
+# eStore Backend
 
-This is my first Spring Boot project. The goal of this project is to learn backend development using Java, Spring Boot, and MySQL.
+My first Spring Boot project: a MySQL-backed product catalog API. It supports product CRUD, image uploads, and case-insensitive search across product names, descriptions, brands, and categories. The backend uses controller, service, and repository layers. The companion frontend was generated with Antigravity.
 
-About the Project
+## Run the backend
 
-E-Store is a simple backend application that provides APIs for managing products. It is built using Spring Boot and follows a basic layered architecture with Controller, Service, Repository, and Model classes.
+Prerequisites: JDK 17 or 21 and a running MySQL server. Create a dedicated local schema with an account that has access to it:
 
-Frontend is not created by me I have used Antigravity to create forntend for it.
+```sql
+CREATE DATABASE IF NOT EXISTS estore_demo;
+```
 
-Technologies Used
-Java
-Spring Boot
-Spring Data JPA
-MySQL
-Maven
+From the repository root, run this in PowerShell, replacing the placeholders with your local MySQL credentials:
 
-Features
+```powershell
+cd .\eStore\eStore
+$env:SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3306/estore_demo'
+$env:SPRING_DATASOURCE_USERNAME = '<mysql-user>'
+$env:SPRING_DATASOURCE_PASSWORD = '<mysql-password>'
+$env:SERVER_ADDRESS = '127.0.0.1'
+$env:SERVER_PORT = '8081'
+.\mvnw.cmd spring-boot:run
+```
 
-Add products
-View products
-Update product details
-Delete products
-Store product data in MySQL database
+On macOS or Linux, export the same environment variables and run `./mvnw spring-boot:run`.
 
-Project Structure
+## Try the API
 
-Controller – Handles API requests
-Service – Contains business logic
-Repository – Handles database operations
-Model – Represents product data
-Learning Goals
+In a second terminal, run these read-only requests:
 
-This project helped me learn:
+```powershell
+curl.exe -i http://127.0.0.1:8081/api/products
+curl.exe -i "http://127.0.0.1:8081/api/products/search?keyword=keyboard"
+curl.exe -i http://127.0.0.1:8081/api/product/999999
+```
 
-Spring Boot fundamentals
-REST API development
-Database integration with MySQL
-JPA and Hibernate basics
-Project structure in Spring Boot
-
-Author
-Akshat Maindola
-
-Created as a learning project to practice Java Spring Boot development.
+With an empty schema, the first two return `200 OK` with `[]`. The last returns `404 Not Found` for a product ID that doesn’t exist.
