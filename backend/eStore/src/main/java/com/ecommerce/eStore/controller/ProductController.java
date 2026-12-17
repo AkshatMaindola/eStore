@@ -2,7 +2,6 @@ package com.ecommerce.eStore.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -25,8 +24,12 @@ import com.ecommerce.eStore.service.ProductService;
 @CrossOrigin
 public class ProductController {
 
-    @Autowired
-    ProductService service;
+  
+    private final ProductService service;
+
+    ProductController(ProductService service){
+        this.service = service;
+    }
 
     @GetMapping("/products")
     public ResponseEntity<List<Product>> getAllProduct() {

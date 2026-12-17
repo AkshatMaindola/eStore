@@ -3,7 +3,6 @@ package com.ecommerce.eStore.service;
 import java.io.IOException;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,8 +12,11 @@ import com.ecommerce.eStore.repo.ProductRepo;
 @Service
 public class ProductService {
 
-    @Autowired
-    ProductRepo repo;
+    private final ProductRepo repo;
+
+    ProductService (ProductRepo repo){
+        this.repo = repo;
+    }
 
     public List<Product> getAllProduct() {
         return repo.findAll();
