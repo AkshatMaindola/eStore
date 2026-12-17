@@ -1,0 +1,12 @@
+{
+  "name": "estore",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --names backend,frontend \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend\\eStore && mvnw.cmd spring-boot:run",
+    "frontend": "npm run dev --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

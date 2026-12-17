@@ -1,37 +1,79 @@
-# eStore Backend
+# eStore
 
-My first Spring Boot project: a MySQL-backed product catalog API. It supports product CRUD, image uploads, and case-insensitive search across product names, descriptions, brands, and categories. The backend uses controller, service, and repository layers. The companion frontend was generated with Antigravity.
+A full-stack product catalog and shopping app. The React frontend connects to a Spring Boot REST API backed by MySQL. The API supports product management, image uploads, and product search.
 
-## Run the backend
+## Tech stack
 
-Prerequisites: JDK 17 or 21 and a running MySQL server. Create a dedicated local schema with an account that has access to it:
+- **Frontend:** React, Vite, Bootstrap
+- **Backend:** Java 17+, Spring Boot, Spring Data JPA
+- **Database:** MySQL
+
+## Prerequisites
+
+- Node.js and npm
+- JDK 17 or 21
+- MySQL Server
+
+## Set up the database
+
+Create a database for the app using MySQL:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS estore_demo;
 ```
 
-From the repository root, run this in PowerShell, replacing the placeholders with your local MySQL credentials:
+Have a MySQL user and password ready that can access this database.
+
+## Install dependencies
+
+From the project root, install the root runner and frontend dependencies once:
 
 ```powershell
-cd .\eStore\eStore
+npm install
+npm install --prefix frontend
+```
+
+## Run the frontend and backend
+
+In PowerShell, from the project root, set your database connection details and start both services:
+
+```powershell
 $env:SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3306/estore_demo'
 $env:SPRING_DATASOURCE_USERNAME = '<mysql-user>'
 $env:SPRING_DATASOURCE_PASSWORD = '<mysql-password>'
-$env:SERVER_ADDRESS = '127.0.0.1'
-$env:SERVER_PORT = '8081'
-.\mvnw.cmd spring-boot:run
+npm run dev
 ```
 
-On macOS or Linux, export the same environment variables and run `./mvnw spring-boot:run`.
+Keep the terminal open while using the app. Open **http://localhost:5173** for the frontend; the backend API runs at **http://localhost:8080**. Press `Ctrl+C` to stop both services.
 
-## Try the API
+The database server must be running before you start the app. The environment variables above apply only to the current PowerShell session.
 
-In a second terminal, run these read-only requests:
+## API endpoints
+
+All endpoints are served under `/api`.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/products` | List products |
+| `GET` | `/product/{id}` | Get a product |
+| `POST` | `/product` | Create a product with an image |
+| `PUT` | `/product/{id}` | Update a product and image |
+| `DELETE` | `/product/{id}` | Delete a product |
+| `GET` | `/product/{id}/image` | Get a product image |
+| `GET` | `/products/search?keyword={term}` | Search products |
+
+For example, after starting the backend:
 
 ```powershell
-curl.exe -i http://127.0.0.1:8081/api/products
-curl.exe -i "http://127.0.0.1:8081/api/products/search?keyword=keyboard"
-curl.exe -i http://127.0.0.1:8081/api/product/999999
+curl.exe http://localhost:8080/api/products
+curl.exe "http://localhost:8080/api/products/search?keyword=keyboard"
 ```
 
-With an empty schema, the first two return `200 OK` with `[]`. The last returns `404 Not Found` for a product ID that doesn’t exist.
+## Project layout
+
+```text
+backend/
+  eStore/       Spring Boot application and Maven wrapper
+frontend/       React application
+package.json    Root scripts for starting both services
+```
